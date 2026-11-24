@@ -106,12 +106,12 @@
     (final: prev: {
       yt-dlp = devLib.newestPackage prev (
         prev.yt-dlp.overrideAttrs (oldAttrs: rec {
-          version = "2026.08.19";
+          version = "2026.11.23";
           src = final.fetchFromGitHub {
             owner = "yt-dlp";
             repo = "yt-dlp";
             tag = version;
-            hash = "sha256-BM5ZeGTmHq+1xH6G/zsuCtjLgYgfRA11ya0zIHK5p4g=";
+            hash = "sha256-BpxnzY9GOs9sTv/ZWAwYiiJS7VfaMtp5HHOtXDAGgc0=";
           };
         })
       );
