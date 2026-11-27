@@ -325,25 +325,27 @@
       );
     })
     (final: prev: {
-      stremio-linux-shell = pkgsUnstable.stremio-linux-shell.overrideAttrs (
-        finalAttrs: oldAttrs: {
-          version = "1.2.1-unstable-2026-09-29";
+      stremio-linux-shell = devLib.newestPackage pkgsUnstable (
+        pkgsUnstable.stremio-linux-shell.overrideAttrs (
+          finalAttrs: oldAttrs: {
+            version = "1.2.1-unstable-2026-09-29";
 
-          src = final.fetchFromGitHub {
-            owner = "Stremio";
-            repo = "stremio-linux-shell";
-            rev = "afe1421332e2f0248e41835e669537cd56dffcd0";
-            hash = "sha256-lViVembyM9W/GY4v4RwBVBg5AKTG98K25L8FVjouWYs=";
-          };
+            src = final.fetchFromGitHub {
+              owner = "Stremio";
+              repo = "stremio-linux-shell";
+              rev = "afe1421332e2f0248e41835e669537cd56dffcd0";
+              hash = "sha256-lViVembyM9W/GY4v4RwBVBg5AKTG98K25L8FVjouWYs=";
+            };
 
-          cargoDeps = final.rustPlatform.fetchCargoVendor {
-            inherit (finalAttrs) src;
-            hash = "sha256-dnGE//4SUO5xwudMqdE98w/teirTj7Q6xLycWH05WJ8=";
-          };
+            cargoDeps = final.rustPlatform.fetchCargoVendor {
+              inherit (finalAttrs) src;
+              hash = "sha256-dnGE//4SUO5xwudMqdE98w/teirTj7Q6xLycWH05WJ8=";
+            };
 
-          # unstable version
-          doInstallCheck = false;
-        }
+            # unstable version
+            doInstallCheck = false;
+          }
+        )
       );
     })
     (final: prev: {
