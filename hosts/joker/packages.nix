@@ -52,6 +52,7 @@
       pkgsUnstable.nix-update
       pkgsUnstable.nixpkgs-review
       pkgsUnstable.ragenix
+      pkgsUnstable.tack # nix pinning system
     ];
 
     office = {
