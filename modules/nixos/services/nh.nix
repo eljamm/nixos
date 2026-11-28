@@ -1,11 +1,13 @@
 {
   username,
+  pkgsUnstable,
   ...
 }:
 {
-  # https://github.com/viperML/nh
+  # https://github.com/nix-community/nh
   programs.nh = {
     enable = true;
     flake = "/home/${username}/nixos";
+    package = pkgsUnstable.nh;
   };
 }
