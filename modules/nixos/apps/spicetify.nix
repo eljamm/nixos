@@ -30,7 +30,7 @@ in
       shuffle # shuffle+ (special characters are sanitized out of ext names)
       skipOrPlayLikedSongs
       sortPlay
-      spicyLyrics
+      # spicyLyrics
     ];
   };
 }
