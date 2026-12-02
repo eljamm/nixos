@@ -12,10 +12,10 @@ in
     # Files
     l = "ll";
     la = "ls -A";
-    ll = "eza -a -l --icons";
-    llt = "eza -a -l --tree --level=2 --icons";
-    ls = "eza -a --icons";
-    lt = "eza -a --tree --level=2 --icons";
+    ll = "eza -a -l --icons auto";
+    llt = "eza -a -l --tree --level=2 --icons auto";
+    ls = "eza -a --icons auto";
+    lt = "eza -a --tree --level=2 --icons auto";
 
     # Utils
     mklist = "ls -I list.txt > list.txt";
