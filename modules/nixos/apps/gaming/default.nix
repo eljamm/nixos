@@ -45,7 +45,7 @@
         (mkLazyApp igir)
         libstrangle
         mangohud
-        (mkLazyApp np2kai) # pc98 emulator
+        # (mkLazyApp np2kai) # pc98 emulator # FIX: broken; gtk2
         (mkLazyApp pince)
         pkgsUnstable.umu-launcher
         wineWow64Packages.staging

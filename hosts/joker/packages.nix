@@ -72,7 +72,7 @@
       other = [
         crow-translate
         (mkLazyApp goldendict-ng)
-        libreoffice-fresh
+        libreoffice-stable
         lifeograph
         (mkLazyApp ocrfeeder)
         (mkLazyApp percollate) # web pages -> pdf, epub, md
@@ -81,7 +81,7 @@
     };
 
     education = [
-      ki
+      ki-ng
       pkgsCustom.anki
       pkgsCustom.vocabsieve
     ];
@@ -289,7 +289,7 @@
       ];
       drawing = [
         (mkLazyApp drawio)
-        aseprite
+        # aseprite # FIX:
         (mkLazyApp blender)
         gimp
         inkscape
@@ -302,7 +302,7 @@
         mesa-demos
         realesrgan-ncnn-vulkan
         vulkan-tools
-        waifu2x-converter-cpp
+        # waifu2x-converter-cpp # TODO: removed in nixpkgs; add to custom
         pkgsCustom.waifu2x-ncnn-vulkan
       ];
       other = [
