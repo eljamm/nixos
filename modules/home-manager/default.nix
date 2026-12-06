@@ -7,7 +7,7 @@
     ./programs/neovim
     ./programs/yazi
     ./shells
-    ./style/catppuccin.nix
+    ./style
     ./terminals
   ];
 }

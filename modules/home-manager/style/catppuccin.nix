@@ -9,10 +9,7 @@
     kitty.enable = true;
     yazi.enable = true;
 
-    fzf = {
-      enable = true;
-      accent = "red";
-    };
+    fzf.enable = true;
 
     fish.enable = false;
     foot.enable = false;
