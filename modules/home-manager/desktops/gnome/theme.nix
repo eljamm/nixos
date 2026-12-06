@@ -28,6 +28,7 @@
   };
 
   home.pointerCursor = lib.mkForce {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     name = "catppuccin-${config.catppuccin.flavor}-dark-cursors";
