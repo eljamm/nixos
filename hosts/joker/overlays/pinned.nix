@@ -148,8 +148,8 @@
     (final: prev: {
       linux_xanmod_custom =
         let
-          version = "7.3.4";
-          hash = "sha256-5bBc37jAMwsu0JZBVZ4KJ9gHCHK+OY/MGd1hZf8XZP4=";
+          version = "7.3.7";
+          hash = "sha256-EXXbavJfQW2rw0axeteKiyvj9wWhSohd2REqrXoCAos=";
           modDirVersion = "${version}-xanmod1";
           kernel = prev.linux_xanmod_latest;
         in
