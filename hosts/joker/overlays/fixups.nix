@@ -37,5 +37,10 @@
         '';
       });
     })
+    (final: prev: {
+      mutter = prev.mutter.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./patches/mutter-guard-against-null-toplevel_window.patch ];
+      });
+    })
   ];
 }
