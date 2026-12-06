@@ -21,9 +21,9 @@
 
   # Userspace schedulers (default scx_rustland)
   # https://github.com/sched-ext/scx/blob/main/scheds/rust/README.md
-  services.scx.enable = lib.mkIf (lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.12") true;
+  services.scx-loader.enable = lib.mkIf (lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.12") true;
   # Prioritize interactivity and responsiveness under CPU-intensive loads
-  services.scx.scheduler = lib.mkDefault "scx_bpfland";
+  services.scx-loader.config.default_sched = lib.mkDefault "scx_bpfland";
 
   # https://wiki.archlinux.org/title/CPU_frequency_scaling#Scaling_governors
   powerManagement.cpuFreqGovernor = lib.mkDefault "performance";

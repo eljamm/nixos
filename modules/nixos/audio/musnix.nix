@@ -17,7 +17,7 @@
     musnix.rtcqs.enable = true;
     musnix.soundcardPciId = "34:00.6";
 
-    services.scx.scheduler = "scx_flash";
+    services.scx-loader.config.default_sched = "scx_flash";
 
     # musnix.kernel.realtime = true;
     # musnix.das_watchdog.enable = true;
