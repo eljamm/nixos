@@ -38,6 +38,7 @@ in
       self.nixosModules.scripts.default
       self.nixosModules.services.anki
       self.nixosModules.services.blocky
+      self.nixosModules.services.dolibarr
       self.nixosModules.services.firefly-iii
       self.nixosModules.services.forgejo
       self.nixosModules.services.keyd
