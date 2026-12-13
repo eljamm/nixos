@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   ...
 }:
@@ -12,7 +13,7 @@
     users = [
       {
         username = "kuroko";
-        passwordFile = "/etc/anki-sync-server/kuroko";
+        passwordFile = config.age.secrets.anki_password.path;
       }
     ];
   };

@@ -32,7 +32,7 @@ in
   config = lib.mkIf this.enable {
     services.paperless.enable = true;
     services.paperless.address = "0.0.0.0";
-    services.paperless.passwordFile = lib.toFile "password" "none";
+    services.paperless.passwordFile = config.age.secrets.paperless_password.path;
     services.paperless.settings = {
       PAPERLESS_OCR_LANGUAGE = "eng+fra+ara";
 

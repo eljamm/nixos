@@ -7,7 +7,7 @@
     enable = true;
     port = 56499;
     serverUrl = "http://twenty.localhost";
-    encryptionKeyFile = "/etc/credstore/twenty.secret";
+    encryptionKeyFile = config.age.secrets.twenty_encryption_key.path;
   };
 
   services.caddy = {

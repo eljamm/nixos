@@ -30,4 +30,19 @@
     group = config.services.firefly-iii-data-importer.group;
     mode = "0400";
   };
+
+  age.secrets.anki_password = {
+    file = ../../secrets/anki_password.age;
+    mode = "0400";
+  };
+
+  age.secrets.paperless_password = {
+    file = ../../secrets/paperless_password.age;
+    mode = "0400";
+  };
+
+  age.secrets.twenty_encryption_key = {
+    file = ../../secrets/twenty_encryption_key.age;
+    mode = "0400";
+  };
 }
