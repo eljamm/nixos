@@ -27,6 +27,12 @@
             hash = "sha256-ycDQUDrwMY9yv/apozrKQfcugurGjDiItiTXCcbGeas=";
             fetchSubmodules = true;
           };
+          patches = [
+            # Fix build with Qt 6.12.1. See:
+            # - https://github.com/albertlauncher/albert/issues/1660
+            # - https://github.com/albertlauncher/albert/pull/1661
+            ./patches/albert-fix-add-qfileinfo-header.patch
+          ];
         }
       );
     })
