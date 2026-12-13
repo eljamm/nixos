@@ -101,7 +101,7 @@ in
     # Load `init.lua` through neovim wrapper instead of writing to
     # `$XDG_CONFIG_HOME/nvim/init.lua`
     sideloadInitLua = true;
-    package = pkgsUnstable.neovim-unwrapped;
+    #package = pkgsUnstable.neovim-unwrapped;
     plugins = with pkgsUnstable.vimPlugins; [
       neorg
       telescope-cheat-nvim
