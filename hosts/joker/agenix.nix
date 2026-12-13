@@ -1,4 +1,8 @@
 {
+  config,
+  ...
+}:
+{
   age.identityPaths = [
     # Post-quantum age identity, generated manually with:
     #
@@ -12,4 +16,11 @@
 
   age.secrets.grist_email.file = ../../secrets/grist_email.age;
   age.secrets.grist_session.file = ../../secrets/grist_session.age;
+
+  age.secrets.firefly_appkey = {
+    file = ../../secrets/firefly_appkey.age;
+    owner = config.services.firefly-iii.user;
+    group = config.services.firefly-iii.group;
+    mode = "0400";
+  };
 }
