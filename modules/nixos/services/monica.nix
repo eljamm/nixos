@@ -24,11 +24,14 @@ in
       ];
     };
 
-    appKeyFile = "/etc/monica.secret";
+    appKeyFile = "/run/credentials/monica-setup.service/monica_appkey";
   };
 
   services.caddy.virtualHosts."https://monica.localhost".extraConfig = ''
     tls internal
     reverse_proxy http://127.0.0.1:${toString servicePort}
   '';
+
+  systemd.services.monica-setup.serviceConfig.LoadCredential =
+    "monica_appkey:/etc/credstore/monica.secret";
 }
