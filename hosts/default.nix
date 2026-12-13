@@ -25,7 +25,6 @@ in
   joker = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       inputs.agenix.nixosModules.default
-      inputs.catppuccin.nixosModules.catppuccin
       self.nixosModules.default
       self.nixosModules.apps.gaming.default
       self.nixosModules.apps.screen-capture
@@ -62,7 +61,6 @@ in
   navi = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       inputs.agenix.nixosModules.default
-      inputs.catppuccin.nixosModules.catppuccin
       self.nixosModules.default
       self.nixosModules.development.containers.podman
       self.nixosModules.services.anki
