@@ -18,10 +18,13 @@ in
     virtualHost = "firefly.localhost";
 
     settings = {
-      APP_KEY_FILE = lib.toFile "firefly-iii-appkey" "_SheSellsSeaShellsOnTheSeaChore_";
+      APP_KEY_FILE = "/run/credentials/firefly-iii-setup.service/firefly_appkey";
       APP_URL = "http://firefly.localhost:28982";
     };
   };
+
+  systemd.services.firefly-iii-setup.serviceConfig.LoadCredential =
+    "firefly_appkey:/etc/credstore/firefly-iii-appkey.secret";
 
   services.firefly-iii-data-importer = {
     enable = true;
