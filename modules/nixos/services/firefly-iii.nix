@@ -31,7 +31,7 @@ in
 
     settings = {
       FIREFLY_III_URL = cfg.settings.APP_URL;
-      FIREFLY_III_ACCESS_TOKEN_FILE = "/etc/firefly-token";
+      FIREFLY_III_ACCESS_TOKEN_FILE = config.age.secrets.firefly_access_token.path;
     };
   };
 

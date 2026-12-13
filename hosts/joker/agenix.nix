@@ -23,4 +23,11 @@
     group = config.services.firefly-iii.group;
     mode = "0400";
   };
+
+  age.secrets.firefly_access_token = {
+    file = ../../secrets/firefly_access_token.age;
+    owner = config.services.firefly-iii-data-importer.user;
+    group = config.services.firefly-iii-data-importer.group;
+    mode = "0400";
+  };
 }
