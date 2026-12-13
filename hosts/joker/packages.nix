@@ -152,6 +152,7 @@
     ];
 
     security = [
+      age
       bubblewrap
       keepassxc
       libsecret
