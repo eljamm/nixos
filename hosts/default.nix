@@ -46,6 +46,7 @@ in
       self.nixosModules.services.monica
       self.nixosModules.services.mumble
       self.nixosModules.services.ncro
+      self.nixosModules.services.odoo
       self.nixosModules.services.paperless
       self.nixosModules.services.printing
       self.nixosModules.services.twenty
