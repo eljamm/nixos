@@ -64,60 +64,83 @@ in
     ];
   };
 
+  # Recovery steps, where `<ts>` is the timestamp:
+  #
+  # ```
+  # systemctl stop phpfpm-firefly-iii.service
+  #
+  # rm -f /var/lib/firefly-iii/storage/database/database.sqlite{,-wal,-shm}
+  #
+  # install -o firefly-iii -g firefly-iii -m 0600 \
+  #   /var/backup/firefly-iii/firefly-iii-database-<ts>.sqlite \
+  #   /var/lib/firefly-iii/storage/database/database.sqlite
+  #
+  # tar -xzf /var/backup/firefly-iii/firefly-iii-storage-<ts>.tar.gz \
+  #   -C /var/lib/firefly-iii/storage
+  #
+  # systemctl start phpfpm-firefly-iii.service
+  # ```
   systemd.services.firefly-iii-backup = {
     description = "Firefly III backup";
 
     serviceConfig = {
-      Type = "oneshot";
+      UMask = "0077";
+      PrivateTmp = true;
+      ProtectHome = true;
+      ProtectClock = true;
+      NoNewPrivileges = true;
     };
 
-    unitConfig =
-      let
-        services = [
-          "phpfpm-firefly-iii.service"
-        ]
-        ++ lib.optional cfgImporter.enable "phpfpm-firefly-iii-data-importer.service";
-      in
-      {
-        # Shut down the firefly-iii services while the backup runs
-        Conflicts = services;
-        After = services;
-        # Bring them back up afterwards, regardless of pass/fail
-        OnSuccess = services;
-        OnFailure = services;
-      };
+    path = with pkgs; [
+      coreutils
+      sqlite
+      gnutar
+    ];
 
     script = ''
       set -euo pipefail
 
-      backupDir="${cfg.dataDir}/backup"
+      backupDir="/var/backup/firefly-iii"
       timestamp=$(date +%Y%m%d-%H%M%S)
 
-      mkdir -p "$backupDir"
+      # create the dir already 0700 so the dumps are never world-readable
+      install -d -m 0700 "$backupDir"
 
-      ${lib.getBin pkgs.sqlite}/bin/sqlite3 \
+      sqlite3 \
         "${cfg.dataDir}/storage/database/database.sqlite" \
         ".backup '$backupDir/firefly-iii-database-$timestamp.sqlite'"
 
+      # attachments (storage/upload) + exports + oauth keypair; the DB is
+      # already covered by the dump above, and framework/logs are regenerable
+      tar \
+        -c \
+        -I ${lib.getExe pkgs.gzip} \
+        -f "$backupDir/firefly-iii-storage-$timestamp.tar.gz" \
+        -C "${cfg.dataDir}/storage" \
+        --exclude=database --exclude=framework --exclude=logs \
+        .
+
       ${lib.optionalString cfgImporter.enable ''
-        ${lib.getBin pkgs.gnutar}/bin/tar \
+        ${lib.getExe' pkgs.gnutar "tar"}  \
           -c \
-          -I ${lib.getBin pkgs.gzip}/bin/gzip \
+          -I ${lib.getExe pkgs.gzip} \
           -f "$backupDir/firefly-iii-data-importer-$timestamp.tar.gz" \
           -C "${cfgImporter.dataDir}/storage" \
           configurations import-jobs
       ''}
 
-      ${lib.getBin pkgs.fd}/bin/fd \
+      fd \
         -g "firefly-iii-*" \
         "$backupDir" \
         --changed-before '30d' \
         -X rm
-
-      ${lib.getBin pkgs.coreutils}/bin/chown -R "${cfg.user}:${cfg.group}" "$backupDir"
-      ${lib.getBin pkgs.coreutils}/bin/chmod 0700 "$backupDir"
     '';
 
-    startAt = "daily";
+    startAt = "*-*-* 03:30:00";
+  };
+
+  systemd.timers.firefly-iii-backup.timerConfig = {
+    Persistent = true;
+    RandomizedDelaySec = "15min";
   };
 }
