@@ -48,6 +48,8 @@ in
       self.nixosModules.services.odoo
       self.nixosModules.services.paperless
       self.nixosModules.services.printing
+      self.nixosModules.services.smtp.mailpit
+      self.nixosModules.services.super-productivity
       self.nixosModules.services.twenty
       self.nixosModules.system.packages
       self.nixosModules.system.virtualisation

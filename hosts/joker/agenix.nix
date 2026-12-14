@@ -45,4 +45,9 @@
     file = ../../secrets/twenty_encryption_key.age;
     mode = "0400";
   };
+
+  age.secrets.super_sync_server = {
+    file = ../../secrets/super_sync_server.age;
+    mode = "0400";
+  };
 }
