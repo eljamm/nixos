@@ -421,11 +421,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797203514,
-        "narHash": "sha256-JmB8ogmtjHz0Cn2efKCjzhGTcvsIGUEaBflmLzx8iBQ=",
+        "lastModified": 1797778799,
+        "narHash": "sha256-LxJ4OCJDJoGjWs6G+fV4jEJ3wJe75T21KmXq/aqU4Ec=",
         "owner": "eljamm",
         "repo": "nixpkgs-custom",
-        "rev": "0dc4fe3aadf971f76bf48ee5b8aac7242f9a779d",
+        "rev": "0514df0ae5d1293c9c6adf2c8b6c16bb064a9ae9",
         "type": "github"
       },
       "original": {
