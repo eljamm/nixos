@@ -67,6 +67,35 @@
         aw-sync.package = pkgs.aw-server-rust;
       };
     };
+
+    voxtype = {
+      enable = true;
+      settings = {
+        hotkey.enabled = false; # we're using a GNOME shortcut
+        osd.enabled = false; # no OSD frontend packaged in nixpkgs, yet
+        state_file = "auto"; # needed for `record toggle`
+        audio.max_duration_secs = 300;
+
+        whisper.model = "large-v3-turbo";
+
+        output = {
+          mode = "clipboard"; # wtype doesn't work on GNOME; paste with Ctrl+V
+          # or, with dotool + input group:
+          # output = { mode = "paste"; paste_keys = "ctrl+v"; auto_submit = true; };
+
+          notification = {
+            on_recording_start = true; # stays on screen while recording
+            on_recording_stop = true;
+            on_transcription = true;
+            on_no_speech = true;
+          };
+        };
+      };
+
+      loadModels = [
+        "large-v3-turbo"
+      ];
+    };
   };
 
   xresources.properties = {

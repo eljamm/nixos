@@ -269,6 +269,7 @@ in
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom8/"
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom9/"
       ];
     };
 
@@ -324,6 +325,12 @@ in
       binding = "<Shift><Super>a";
       command = "io.github.alainm23.planify.quick-add";
       name = "Planify Quick Add";
+    };
+
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom9" = {
+      binding = "<Shift><Super>v";
+      command = "voxtype record toggle";
+      name = "Voxtype";
     };
 
     "org/gnome/settings-daemon/plugins/media-keys/screensaver" = {
