@@ -62,6 +62,8 @@
         maxTime = "30m";
         prefetching = true;
       };
+
+      customDNS.mapping."sp.home.arpa" = "192.168.1.100";
     };
   };
 

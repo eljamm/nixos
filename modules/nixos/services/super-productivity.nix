@@ -31,7 +31,6 @@ in
 
   services.super-sync-server = {
     enable = true;
-    openFirewall = true;
     package = pkgsCustom.super-sync-server;
     jwtSecretFile = config.age.secrets.super_sync_server.path;
     publicUrl = hostURL;
@@ -45,4 +44,15 @@ in
   };
 
   networking.extraHosts = "127.0.0.1 ${hostName}";
+
+  # Same site block serves both names.
+  # Caddy uses its internal CA for both .localhost and .home.arpa.
+  services.caddy.virtualHosts."https://superproductivity.localhost".serverAliases = [
+    "https://sp.home.arpa"
+  ];
+
+  services.super-sync-server.corsOrigins = [
+    "https://superproductivity.localhost"
+    "https://sp.home.arpa"
+  ];
 }

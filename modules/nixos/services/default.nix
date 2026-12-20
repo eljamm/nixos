@@ -14,4 +14,9 @@
   security.pki.certificateFiles = [
     ./caddy-root.crt
   ];
+
+  networking.firewall.interfaces."wlp2s0".allowedTCPPorts = [
+    80
+    443
+  ];
 }
