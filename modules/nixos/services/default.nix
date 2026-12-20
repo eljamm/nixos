@@ -10,4 +10,8 @@
     enable = true;
     enableSSHSupport = true;
   };
+
+  security.pki.certificateFiles = [
+    ./caddy-root.crt
+  ];
 }
